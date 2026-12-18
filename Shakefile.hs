@@ -101,7 +101,7 @@ main = shakeArgsWith shOpts flags $ \flags' newTargets -> pure $ Just $ do
     "_build/" <> doc <> ".inc" %> \out -> do
         putInfo "🖋 Handle markdown includes."
         getDirectoryFiles "" sources >>= need
-        cmd_
+        cmd_ (AddEnv "PANDOC_INCLUDE_NOT_FOUND_ERROR" "1")
             $ "pandoc main.md"
            <> " --filter pandoc-include"
            <> " --from=markdown-auto_identifiers"
