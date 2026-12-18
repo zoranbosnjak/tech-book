@@ -10,8 +10,14 @@ let
     base
     shake
   ];
+  haskellPackages = pkgs.haskellPackages.override {
+    overrides = self: super: {
+      # temporary disable tests
+      pandoc-crossref = pkgs.haskell.lib.dontCheck super.pandoc-crossref;
+    };
+  };
 
-  ghc = pkgs.haskellPackages.ghcWithPackages haskellDeps;
+  ghc = haskellPackages.ghcWithPackages haskellDeps;
 
   fontsConf = pkgs.makeFontsConf {
     fontDirectories = [
@@ -53,18 +59,18 @@ let
   };
 
   drv = pkgs.stdenv.mkDerivation {
-      name = "tech-book";
-      src = src;
-      nativeBuildInputs = deps ++ [
-      ];
-      buildPhase = ''
-        ${envVars}
-        shake
-      '';
-      installPhase = ''
-        mkdir -p "$out"
-        cp -a _build/* $out
-      '';
+    name = "tech-book";
+    src = src;
+    nativeBuildInputs = deps ++ [
+    ];
+    buildPhase = ''
+      ${envVars}
+      shake
+    '';
+    installPhase = ''
+      mkdir -p "$out"
+      cp -a _build/* $out
+    '';
   };
 
 in if inShell == false

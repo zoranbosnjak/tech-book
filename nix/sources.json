@@ -1,14 +1,14 @@
 {
     "nixpkgs": {
-        "branch": "master",
+        "branch": "release-26.11",
         "description": "Nix Packages collection",
         "homepage": null,
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d969f33cd3c1bd4f4c5d74ae826132120fa508c6",
-        "sha256": "0qplfs6lqsl32xsicba9pqmvylad2zn57lsw2ihxjb7ll8wk2ggr",
+        "rev": "8869f05524aa58152a9b2e1c9a5019d1ae240eca",
+        "sha256": "0hdws2hsm4flhak3r6d9kgwslkawys39n2i8whwl55b80wz5027j",
         "type": "tarball",
-        "url": "https://github.com/NixOS/nixpkgs/archive/d969f33cd3c1bd4f4c5d74ae826132120fa508c6.tar.gz",
+        "url": "https://github.com/NixOS/nixpkgs/archive/8869f05524aa58152a9b2e1c9a5019d1ae240eca.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     }
 }
