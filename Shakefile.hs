@@ -8,6 +8,8 @@ import System.Console.GetOpt
 import Development.Shake
 import Development.Shake.FilePath
 
+doc = "book"
+
 newtype Flags
     = OnlyChapters String
     deriving (Show, Eq)
@@ -40,12 +42,12 @@ templatesHtml =
 
 targets :: [String]
 targets =
-    [ "_build/book.inc"
-    , "_build/book.md"
-    , "_build/book.native"
-    , "_build/book.typ"
-    , "_build/book.pdf"
-    , "_build/book.html"
+    [ "_build/" <> doc <> ".inc"
+    , "_build/" <> doc <> ".md"
+    , "_build/" <> doc <> ".native"
+    , "_build/" <> doc <> ".typ"
+    , "_build/" <> doc <> ".pdf"
+    , "_build/" <> doc <> ".html"
     ]
 
 wantAsset :: String -> FilePath
@@ -96,7 +98,7 @@ main = shakeArgsWith shOpts flags $ \flags' newTargets -> pure $ Just $ do
            <> templatesHtml
         liftIO $ mapM_ putStrLn lst
 
-    "_build/book.inc" %> \out -> do
+    "_build/" <> doc <> ".inc" %> \out -> do
         putInfo "🖋 Handle markdown includes."
         getDirectoryFiles "" sources >>= need
         cmd_
@@ -106,7 +108,7 @@ main = shakeArgsWith shOpts flags $ \flags' newTargets -> pure $ Just $ do
            <> " --to=markdown"
            <> " -o " <> out
 
-    "_build/book.md" %> \out -> do
+    "_build/" <> doc <> ".md" %> \out -> do
         putInfo "🖋 Building markdown output."
         let onlyChaptersList = flip mapMaybe flags' $ \case
                 OnlyChapters ch -> Just ch
@@ -121,9 +123,9 @@ main = shakeArgsWith shOpts flags $ \flags' newTargets -> pure $ Just $ do
         when (onlyChaptersList /= []) $ do
             putWarn $ "⥹ Only include chapters: " <> onlyChaptersString
 
-        need ["_build/book.inc"]
+        need ["_build/" <> doc <> ".inc"]
         cmd_ Shell
-            $ "pandoc _build/book.inc"
+            $ "pandoc _build/" <> doc <> ".inc"
            <> onlyChaptersFilter
            <> " --lua-filter filters/review.lua"
            <> " --lua-filter filters/login.lua"
@@ -131,21 +133,21 @@ main = shakeArgsWith shOpts flags $ \flags' newTargets -> pure $ Just $ do
            <> " --to=markdown"
            <> " -o " <> out
 
-    "_build/book.native" %> \out -> do
+    "_build/" <> doc <> ".native" %> \out -> do
         putInfo "🖋 Building native output."
-        need ["_build/book.md"]
+        need ["_build/" <> doc <> ".md"]
         cmd_
-            $ "pandoc _build/book.md -o " <> out
+            $ "pandoc _build/" <> doc <> ".md -o " <> out
            <> " --from markdown"
            <> " --to native"
 
-    "_build/book.typ" %> \out -> do
+    "_build/" <> doc <> ".typ" %> \out -> do
         putInfo "🖋 Building typst output."
         gitrev <- fromJust <$> getEnv "GITREV"
         lst <- getDirectoryFiles "" templatesTypst
-        need $ lst <> ["_build/book.md"]
+        need $ lst <> ["_build/" <> doc <> ".md"]
         cmd_
-            $ "pandoc _build/book.md -o " <> out
+            $ "pandoc _build/" <> doc <> ".md -o " <> out
            <> " --from markdown"
            <> " --to typst"
            <> " --lua-filter filters/pagebreak.lua"
@@ -159,25 +161,25 @@ main = shakeArgsWith shOpts flags $ \flags' newTargets -> pure $ Just $ do
            <> " --template=templates/typst/template1-pandoc.typ"
            <> " --metadata gitrev=" <> gitrev
 
-    "_build/book.pdf" %> \out -> do
+    "_build/" <> doc <> ".pdf" %> \out -> do
         putInfo "🖋 Building pdf output."
         need
-            [ "_build/book.typ"
+            [ "_build/" <> doc <> ".typ"
             , "_build/templates/typst/template2-typst.typ"
             , "_build/templates/typst/style.typ"
             ]
-        cmd_ $ "typst compile _build/book.typ " <> out
+        cmd_ $ "typst compile _build/" <> doc <> ".typ " <> out
 
-    "_build/book.html" %> \out -> do
+    "_build/" <> doc <> ".html" %> \out -> do
         putInfo "🖋 Building html output."
         gitrev <- fromJust <$> getEnv "GITREV"
         lst <- getDirectoryFiles "" templatesHtml
         need $ lst <>
-            [ "_build/book.md"
+            [ "_build/" <> doc <> ".md"
             , "_build/templates/html/style.css"
             ]
         cmd_
-            $ "pandoc _build/book.md -o " <> out
+            $ "pandoc _build/" <> doc <> ".md -o " <> out
            <> " --from markdown"
            <> " --to html5"
            <> " --abbreviations=assets/abbrevs.txt"
