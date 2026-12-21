@@ -27,6 +27,7 @@ let
   };
 
   envVars = ''
+    export LC_ALL=C.UTF-8
     export GITREV="${gitrev}"
     export FONTCONFIG_FILE="${fontsConf}"
   '';
