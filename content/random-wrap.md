@@ -1,4 +1,6 @@
 # random content
 
-!include`incrementSection=1` random.md
+```{.include shift-heading-level-by=1}
+random.md
+```
 

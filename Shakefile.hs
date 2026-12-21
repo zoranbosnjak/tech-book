@@ -103,7 +103,7 @@ main = shakeArgsWith shOpts flags $ \flags' newTargets -> pure $ Just $ do
         getDirectoryFiles "" sources >>= need
         cmd_ (AddEnv "PANDOC_INCLUDE_NOT_FOUND_ERROR" "1")
             $ "pandoc main.md"
-           <> " --filter pandoc-include"
+           <> " --lua-filter filters/include-files.lua"
            <> " --from=markdown-auto_identifiers"
            <> " --to=markdown"
            <> " -o " <> out

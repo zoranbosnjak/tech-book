@@ -42,7 +42,6 @@ let
 
   deps = with pkgs; [
     pandoc
-    pandoc-include
     haskellPackages.pandoc-crossref
     luaPackages.luacheck
     typst

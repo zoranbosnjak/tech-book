@@ -14,13 +14,12 @@ By author...
 
 []{.review-by-author}
 
-!include content/showcase.md
-
-!include content/chapter1.md
-
-!include content/chapter2.md
-
-!include content/random-wrap.md
+```{.include}
+content/showcase.md
+content/chapter1.md
+content/chapter2.md
+content/random-wrap.md
+```
 
 # another toplevel chapter
 

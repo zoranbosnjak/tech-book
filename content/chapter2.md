@@ -2,7 +2,12 @@
 
 This is chapter2...
 
-!include`incrementSection=1` chapter2/sub1.md
+```{.include shift-heading-level-by=1}
+chapter2/sub1.md
+chapter2/sub2.md
+```
 
-!include`incrementSection=1` chapter2/sub2.md
+## test chapter
+
+Test...
 
