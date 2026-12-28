@@ -17,7 +17,7 @@ package.path = filter_dir .. "/?.lua;" .. package.path
 local placeholder = require("pandoc-utils").placeholder
 local tu = require("text-utils")
 local tbl = require("table-utils")
-local ab = require("si").alphabet
+local ab = require("locale-si").alphabet
 
 local sequence = 0
 local accumulator = {}
