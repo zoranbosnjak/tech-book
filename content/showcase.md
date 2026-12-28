@@ -273,7 +273,9 @@ For example the `!login` directive like this
 
 !login user1 passwd1234
 
-Some more text can follow.
+More passwords are supported too, just separate by space:
+
+!login user2 pass1 pass2
 
 ## Blockquotes
 

@@ -2,7 +2,7 @@
 --
 -- To use it, place something like this in a single line:
 --
--- !login username password
+-- !login username password [password2 ...]
 
 -- Inform luacheck about some globals, provided by 'pandoc'.
 -- luacheck: globals Para pandoc
@@ -14,18 +14,25 @@ function Para(el)
 
     local args = {}
     for arg in rest:gmatch("%S+") do
-        args[#args + 1] = arg
+      args[#args + 1] = arg
     end
 
-    assert(#args == 2, "Expecting 'username' and 'password' as arguments")
-    local username = args[1]
-    local password = args[2]
+    assert(#args >= 2, "Expecting 'username', 'password' ... arguments")
 
-    local blocks = pandoc.Para({
+    local username = args[1]
+    local para = {
         pandoc.Strong({pandoc.Str("Login:")}),
         pandoc.LineBreak(), pandoc.Str("Username: "), pandoc.Str(username),
-        pandoc.LineBreak(), pandoc.Str("Password: {PASS_" .. password .. "}"),
-    })
+    }
+
+    for i = 2, #args do
+      local pl = pandoc.Str("Password: {PASS_" .. args[i] .. "}")
+      table.insert(para, pandoc.LineBreak())
+      table.insert(para, pl)
+    end
+
+    -- local password = args[2]
+    local blocks = pandoc.Para(para)
 
     return pandoc.Div(blocks, pandoc.Attr("", { "login" }))
 end
