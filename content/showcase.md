@@ -178,12 +178,14 @@ See [Tables](#tables) for more information.
 
 This is a subchapter with explicit identifier and index entry.
 
-## Indices { index="index" }
+## Indices { index="index|abecedno kazalo|alphabetical" }
 
-Put index label anywhere in a document (even in a header):
+Put index label anywhere in a document (even in a header), use `|` as a
+separator to insert multiple indices to the same point in a document.
 
 ```markdown
 []{index="my label"}
+[]{index="my label|other"}
 ```
 
 []{index="index1"}

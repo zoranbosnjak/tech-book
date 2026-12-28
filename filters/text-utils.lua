@@ -52,5 +52,23 @@ namespace.upper1 = function(alphabet, c)
     return c
 end
 
+namespace.split = function(s, sep)
+    local result = {}
+    local start = 1
+
+    while true do
+        local i, j = s:find(sep, start, true) -- true = literal separator
+        if not i then
+            table.insert(result, s:sub(start))
+            break
+        end
+
+        table.insert(result, s:sub(start, i - 1))
+        start = j + 1
+    end
+
+    return result
+end
+
 return namespace
 

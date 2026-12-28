@@ -2,8 +2,8 @@
 --
 -- Usage:
 --
--- {index="some value"} anywhere in a document, including chapters
--- or words or empty box, like this []{index="my index"}.
+-- {index="some value|other value"} anywhere in a document, including
+-- chapters or words or empty box, like this []{index="my index"}.
 --
 -- This filter will create alphabetical index table, at this
 -- placeholder: []{.index-table}.
@@ -25,8 +25,8 @@ local accumulator = {}
 -- collect {index="val"} attributes
 local function collect(el)
     local attr = el.attr
-    local value = attr and attr.attributes and attr.attributes.index
-    if not value then return nil end
+    local values = attr and attr.attributes and attr.attributes.index
+    if not values then return nil end
 
     -- got it
     sequence = sequence + 1
@@ -42,10 +42,15 @@ local function collect(el)
         el.content:insert(1, anchor)
     end
 
-    -- remember it
-    local ids = accumulator[value] or {}
-    table.insert(ids, id)
-    accumulator[value] = ids
+    -- there can be many distinct indices, remember all
+    for _, value in ipairs(tu.split(values, "|")) do
+      if value == "" then
+        error("empty index value")
+      end
+      local ids = accumulator[value] or {}
+      table.insert(ids, id)
+      accumulator[value] = ids
+    end
 
     -- The element might be updated.
     return el
