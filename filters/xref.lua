@@ -1,28 +1,29 @@
 -- Pandoc filter for cross references in PDF.
 --
--- Attach {.xref} class to some 'link' and this filter will
--- turn it to '#ref' in typst.
+-- For typst/pdf output, convert 'link' to 'ref', such that a page
+-- number is also displayed beside the reference.
+--
+-- For html output, the page number is not relevant, so just keep
+-- the link.
 
 -- Inform luacheck about some globals, provided by 'pandoc'.
 -- luacheck: globals pandoc Link FORMAT
 
 function Link(el)
-  if not el.classes:includes("xref") then
-    return nil
-  end
-
   if FORMAT:match("typst") then
     local id = el.target:match("^#(.+)$")
+    -- not a local link, keep it as it is
     if not id then
-      pandoc.log.warn("xref link must target a local heading, e.g. #intro")
       return nil
     end
+
+    local text = pandoc.utils.stringify(el.content)
 
     return pandoc.RawInline(
         "typst",
         '#context { let target = query(<' .. id ..
         '>).first(); link(<' .. id ..
-        '>)[#target.body (#ref(<' .. id ..
+        '>)[' .. text .. ' (#ref(<' .. id ..
         '>, form: "page"))] }'
     )
 

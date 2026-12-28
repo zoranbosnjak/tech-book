@@ -36,6 +36,19 @@ Another option is to use `print`, like this:
 print("Debug:", pandoc.utils.stringify(args))
 ```
 
+... or:
+
+```lua
+local details = string.format(
+  "Link error: text=%q, target=%q, title=%q, attr=%s",
+  pandoc.utils.stringify(el.content),
+  el.target,
+  el.title,
+  tostring(el.attr)
+)
+print("Debug:", details)
+```
+
 ## pagegreak
 
 Use [[https://github.com/pandoc-ext/pagebreak]] to replace `\newpage` in

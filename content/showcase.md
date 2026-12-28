@@ -10,12 +10,44 @@ Some non-ascii words: češnja, žaba, el niño...
 
 Basic formatting includes **bold**, *italic*, and ***bold italic*** text. You can also use ~~strikethrough~~ and `inline code`.
 
-## header tagging
+## Attributes
+
+It is possible to attach (all optional) attributes to the text:
+
+- explicit identifier for chapters and subchapters `{#my-id}`
+- zero or more classes `{.cls}`
+- zero or more key-value pairs `{key=val}`
+
+... to a span or chapter. For example:
+
+```markdown
+# Chapter {#my-id .class1 .class2 key1=val1 key2=val2}
+```
+
+Each chapter automatically gets an identifier, based on the title (for example
+`chapter` or `chapter-1` if there are more titles with the same name). If set
+explicitely, it must be unique throughout the document. For consistency, use
+the following rules:
+
+- `_c-chapter-name` to tag chapters
+- `_f-figure-name` for figures
+- `_t-table-name` for tables
+
+The following class definitions and key-value pairs are used for custom
+filters:
+
+- `{.info}, {.warning}` (or `::: info`) for boxes
+- `{review="Some Name"}` for reviewer definition
+- `[]{.review-by-chapter}` for reviewers table placement
+- `[]{.review-by-author}` for reviewers table placement
+- `{index="some-value"}` what to put into the alphabetical index table
+- `[]{.index-table}` for alphabetical index table placement
 
 Try this...
 
 ```bash
-echo '# chapter {.class1 .class2 tag1="val1" tag2="val2"}' | pandoc -t native
+echo '# chapter {#id1 .class1 .class2 tag1="val1" tag2="val2"}' \
+| pandoc -t native
 ```
 
 ## Headings { review="Mojca Novak" }
@@ -133,29 +165,18 @@ types, like PDF).
 
 ## Cross-references
 
-### With links
+The *link* notation is used for cross references..., for example:
 
 ```markdown
 See [Tables](#tables) for more information.
 ```
 
-This creates a 'link' that works for both `html` and `typst/pdf`. The problem is
-that this can not produce "... on page XY" output.
+... will result in: See [Tables](#tables) for more information. See also
+[special subchapter](#_c-special-subchapter) with explicit identifier.
 
-See [Tables](#tables) for more information.
+### subchapter {#_c-special-subchapter index="subchapter"}
 
-### With refs
-
-In raw typst, the `#ref(<tables>, form: "page")` does the trick. But there is
-not standard markdown notation to create `ref`. As a workaround, a special
-notation is required, for example with `xref` class. The filter then converts
-it to `ref` if typst is the output. So use this:
-
-```markdown
-See [Tables](#tables){.xref} for more information.
-```
-
-See [Tables](#tables){.xref} for more information.
+This is a subchapter with explicit identifier and index entry.
 
 ## Indices { index="index" }
 
@@ -180,7 +201,7 @@ Yet more indices []{index="žaba"}.
 Also try capital letters []{index="Češnja with capital"}.
 
 A filter will capture all of them and create an alphabetical index table where
-requested. See [Index chapter](#index){.xref}.
+requested. See [Index chapter](#index).
 
 ###  Index
 
